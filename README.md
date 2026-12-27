@@ -15,3 +15,7 @@ Docs: docs/DECISIONS.md, docs/ANSWERS.md, docs/FINDINGS.md, docs/data_dictionary
 
 The repo holds cleaned parquet files in clean/ (about 15 MB, to avoid 25MB upload limit on browser). On first start the app builds boost.duckdb from them with load_clean.py.
 To rebuild from the raw CSVs instead, put them in data/ and run python build.py data
+
+Live dashboard link : https://tomato-boost-analytics-70fl.onrender.com
+Readout : https://drive.google.com/file/d/1pDVOw-mLZRF0wEYBZLdt6Rz8BMHaj-IQ/view?usp=sharing
+Accuracy Score : 19/20
