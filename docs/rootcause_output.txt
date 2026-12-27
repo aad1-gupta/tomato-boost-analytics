@@ -1,0 +1,22 @@
+
+## decomposition (Kolkata, week 21 vs week 20): GMV = sessions x orders/session x AOV
+ week_no  sessions  conversion        aov       gmv  attempt_rate
+      20   19664.0    0.170057 566.692584 1895020.0      0.179160
+      21   19382.0    0.139511 554.306213 1498844.0      0.179806
+
+## failing segment (25-29 Aug)
+   city  v740   upi  attempts  fail_rate
+Kolkata  True  True       878   0.648064
+Kolkata  True False       410   0.026829
+  Delhi False  True       985   0.022335
+ Mumbai False False       397   0.020151
+ Mumbai False  True       980   0.016327
+  Delhi False False       471   0.014862
+
+## 7.4.0 rollout
+   city first_seen  last_seen    n     fail
+Kolkata 2026-08-24 2026-08-29 1374 0.449782
+
+## impact vs the segment's normal failure rate
+ lost_orders  lost_gmv_inr
+  592.178223 346591.857973

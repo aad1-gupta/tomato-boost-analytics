@@ -1,0 +1,14 @@
+version: 1
+defaults: {timezone: IST, week: "Monday-Sunday; week 1 starts 2026-04-06", order_status: delivered, attribution_window: 7d_last_click}
+metrics:
+  gmv: {sql: "sum(items_value_inr)", table: fct_orders, filter: "status='delivered'", note: "Food value before discount, excluding delivery fee"}
+  orders: {sql: "count(*)", table: fct_orders, filter: "status='delivered'"}
+  aov: {sql: "avg(items_value_inr)", table: fct_orders, filter: "status='delivered'"}
+  ad_spend: {sql: "sum(cost_inr)", table: fct_clicks}
+  ctr: {numerator: "count(fct_clicks)", denominator: "sum(fct_impressions.impressions)", note: "served impressions; viewable shown as a variant"}
+  conversion_rate: {numerator: "distinct attributed delivered clicks", denominator: "all clicks"}
+  roas: {numerator: "attributed delivered GMV (7d)", denominator: ad_spend, note: "Correlational, not causal"}
+  roas_sales: {numerator: "attributed delivered GMV (24h)", denominator: ad_spend, note: "Closest match to the 3x sales quotes"}
+  incremental_roas: {numerator: "GMV caused by Boost (DiD)", denominator: "ad spend in the same cities and weeks", source: analysis/incrementality.py}
+  active_campaign: {sql: "as_of_date BETWEEN start_date AND end_date", table: dim_campaign}
+  payment_failure_rate: {sql: "avg((status='payment_failed')::int)", table: fct_orders}

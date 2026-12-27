@@ -1,0 +1,22 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Boost analytics</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>body{font:15px system-ui;max-width:980px;margin:24px auto;padding:0 16px;color:#1a1a1a}nav button{padding:8px 14px;border:1px solid #ccc;background:#fff;cursor:pointer}nav button.on{background:#c0392b;color:#fff}
+.k{display:inline-block;border:1px solid #ddd;border-radius:8px;padding:10px 14px;margin:4px;min-width:150px}.k b{display:block;font-size:22px}pre{background:#f4f4f4;padding:10px;overflow:auto}input{width:70%;padding:8px}h2{margin-top:28px}</style></head><body>
+<h1>Boost analytics</h1><nav><button class=on data-t=ads>Ads team</button><button data-t=rest>Restaurant view</button><button data-t=ai>Ask the analyst</button></nav>
+<section id=ads><div id=kp></div><h2>Weekly GMV (₹): launch cities vs later cities</h2><canvas id=c1 height=110></canvas><h2>CTR by city</h2><canvas id=c2 height=90></canvas></section>
+<section id=rest hidden><p>Restaurant ID <input id=rid value=RCHE093 style="width:140px"> <button onclick=loadR()>Show</button></p><div id=rs></div><canvas id=c3 height=100></canvas><p id=rn></p></section>
+<section id=ai hidden><p><input id=q placeholder="e.g. Which city has the highest CTR?"> <button onclick=ask()>Ask</button></p><div id=ans></div><canvas id=c4 height=90 hidden></canvas><pre id=sql hidden></pre></section>
+<script>
+const $=i=>document.getElementById(i),ch={};function draw(id,cfg){ch[id]&&ch[id].destroy();ch[id]=new Chart($(id),cfg)}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.remove('on'));b.classList.add('on');['ads','rest','ai'].forEach(t=>$(t).hidden=t!=b.dataset.t)});
+fetch('/api/dash/ads').then(r=>r.json()).then(d=>{const h=d.headline;$('kp').innerHTML=`<div class=k>Sales ROAS (24h)<b>${h.naive_roas_24h}x</b></div><div class=k>Incremental ROAS, advertisers<b>${h.incremental_roas_advertiser}x</b>CI ${h.ci.join(' to ')}</div><div class=k>Incremental ROAS, city level<b>${h.incremental_roas_city}x</b>CI ${h.ci_city.join(' to ')}</div>`;
+const w=[...new Set(d.weekly.map(x=>x.week_no))];const s=e=>w.map(k=>(d.weekly.find(x=>x.week_no==k&&x.early_city==e)||{}).gmv);
+draw('c1',{type:'line',data:{labels:w.map(x=>'W'+x),datasets:[{label:'Launched 1 Jun',data:s(true),borderColor:'#c0392b'},{label:'Launched 27 Jul',data:s(false),borderColor:'#2c3e50'}]}});
+draw('c2',{type:'bar',data:{labels:d.city.map(x=>x.city),datasets:[{label:'CTR',data:d.city.map(x=>x.ctr),backgroundColor:'#c0392b'}]}})});
+function loadR(){fetch('/api/dash/restaurant/'+$('rid').value).then(r=>r.json()).then(d=>{const s=d.summary.reduce((a,b)=>({...a,...b}),{});$('rs').innerHTML=Object.entries(s).map(([k,v])=>`<div class=k>${k.replace('_',' ')}<b>${Math.round(v).toLocaleString('en-IN')}</b></div>`).join('');$('rn').textContent=d.note;
+draw('c3',{type:'bar',data:{labels:d.daily.map(x=>x.date.slice(0,10)),datasets:[{label:'Spend ₹',data:d.daily.map(x=>x.spend),backgroundColor:'#c0392b'}]}})})}
+loadR();
+async function ask(){$('ans').textContent='Thinking...';const r=await(await fetch('/api/ask',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:$('q').value})})).json();
+$('ans').innerHTML='<p><b>'+r.answer+'</b></p>'+(r.value!=null?'<p>Value: '+r.value+'</p>':'');$('sql').hidden=!r.sql;$('sql').textContent=r.sql||'';$('c4').hidden=true;
+if(r.rows&&r.rows.length>1&&r.chart!='none'&&r.columns.length>=2){$('c4').hidden=false;draw('c4',{type:r.chart=='line'?'line':'bar',data:{labels:r.rows.map(x=>x[0]),datasets:[{label:r.columns[1],data:r.rows.map(x=>x[1]),backgroundColor:'#c0392b',borderColor:'#c0392b'}]}})}}
+</script></body></html>

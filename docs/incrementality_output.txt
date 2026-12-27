@@ -1,0 +1,39 @@
+orders effect +1.76% CI [+0.16%,+3.29%] RI p=0.127
+  incremental orders 1,839 [165, 3,380] spend 1,906,004
+gmv effect +1.45% CI [-0.47%,+3.40%] RI p=0.262
+  incremental gmv 871,473 [-284,870, 2,003,051] spend 1,906,004
+  incremental ROAS 0.46 [-0.15, 1.05]
+pre-trend slope diff per week 0.00044338940363584933 [-0.0028529576546037537, 0.0037397364618754524] 0.7920624006253109
+event study (gap vs pre mean)
+wk
+2026-04-06   -0.0083
+2026-04-13   -0.0059
+2026-04-20    0.0003
+2026-04-27    0.0057
+2026-05-04    0.0133
+2026-05-11    0.0037
+2026-05-18    0.0036
+2026-05-25   -0.0123
+2026-06-01    0.0111
+2026-06-08    0.0127
+2026-06-15    0.0100
+2026-06-22    0.0079
+2026-06-29    0.0161
+2026-07-06    0.0372
+2026-07-13    0.0292
+2026-07-20    0.0158
+naive orders 12273 naive ROAS 3.5952184285664672
+                        mean  count       sem
+early_city adopter                           
+False      False   -0.004910    362  0.005902
+           True     0.031193    238  0.006498
+True       False    0.004208    307  0.006556
+           True     0.073677    173  0.007740
+adopter effect (early vs later-adopting) +4.34% [+2.29%,+6.43%]
+non-adopter spillover +0.92% [-0.81%,+2.68%]
+with weather/festival controls 0.01973583377932582
+after ramp only 0.021468623891602343
+placebo 0.004137142282353416
+advertiser point inc orders 1838 iROAS 0.54
+advertiser lo inc orders 991 iROAS 0.29
+advertiser hi inc orders 2669 iROAS 0.78
