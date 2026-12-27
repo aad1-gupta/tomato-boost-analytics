@@ -1,0 +1,20 @@
+
+## share of attributed orders from customers who had already ordered there before the click
+ repeat_customer_share  attributed_orders
+                0.0755              51078
+
+## click to order conversion by campaign objective
+ objective  clicks  conversion_rate
+    orders  632501           0.0627
+visibility  172375           0.0652
+
+## click-through rate by CPC bid band (Rs)
+ bid_band  campaigns     spend    ctr
+      8.0        109 1611827.0 0.0232
+     10.0        139 2442568.0 0.0225
+     12.0        116 2574833.0 0.0227
+     14.0         47 1145165.0 0.0243
+
+## campaign-days billed over the daily budget
+ days_over  excess_inr
+      1330     68965.0
