@@ -1,0 +1,8 @@
+duckdb
+pandas
+numpy
+statsmodels
+fastapi
+uvicorn
+pyyaml
+requests
